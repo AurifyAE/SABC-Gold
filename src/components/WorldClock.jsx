@@ -65,7 +65,7 @@ const WorldClockHorizontal = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-around",
-        gap: "1vw",
+        gap: { xs: "4px", md: "1vw" },
         width: "100%",
       }}
     >
@@ -75,10 +75,13 @@ const WorldClockHorizontal = () => {
           sx={{
             display: "flex",
             alignItems: "center",
+            flexDirection: { xs: "column", sm: "row" },
             gap: {
-              xs: "10px",
+              xs: "4px",
+              sm: "10px",
               lg: "1vw",
             },
+            "@media (max-height: 500px)": { gap: "5px" },
           }}
         >
           <Box
@@ -87,6 +90,7 @@ const WorldClockHorizontal = () => {
                 xs: "30px",
                 lg: "3vw",
               },
+              "@media (max-height: 500px)": { width: "22px" },
             }}
           >
             <img
@@ -99,14 +103,15 @@ const WorldClockHorizontal = () => {
           <Box
             sx={{
               display: "flex",
-              alignItems: "start",
+              alignItems: { xs: "center", sm: "start" },
               flexDirection: "column",
             }}
           >
             <Typography
               sx={{
                 fontSize: {
-                  xs: "13px",
+                  xs: "11px",
+                  sm: "13px",
                   lg: "1.05vw",
                 },
                 fontWeight: 700,
@@ -120,12 +125,14 @@ const WorldClockHorizontal = () => {
             <Typography
               sx={{
                 fontSize: {
-                  xs: "15px",
+                  xs: "13px",
+                  sm: "15px",
                   lg: "1.2vw",
                 },
                 fontWeight: 800,
                 color: "#FFFFFF",
                 fontVariantNumeric: "tabular-nums",
+                whiteSpace: "nowrap",
                 letterSpacing: "0.03em",
               }}
             >

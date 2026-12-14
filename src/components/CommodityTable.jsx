@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import React from "react";
+import { Box, Typography, useMediaQuery } from "@mui/material";
 import { useSpotRate } from "../context/SpotRateContext";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -87,18 +87,123 @@ const CommodityTable = ({ title, items }) => {
       })
       .filter(Boolean) ?? [];
 
-  const [isMobile, setIsMobile] = useState(false);
+  // On phones (narrow, or short when held sideways) the page itself scrolls, so the rows are listed in
+  // full: a vertical Swiper there would swallow the touch scroll.
+  const isCompact = useMediaQuery(
+    "(max-width:899.95px), (max-height:500px)",
+    { noSsr: true },
+  );
 
-  useEffect(() => {
-    const checkWidth = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
+  const renderRow = (row) => (
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: "1.4fr 0.8fr 0.8fr 0.8fr",
+        columnGap: { xs: "4px", md: 0 },
+        alignItems: "center",
+        position: "relative",
+        py: { xs: "12px", md: ".7vw" },
+        px: { xs: "12px", md: "1.5vw" },
+        height: "100%",
 
-    checkWidth();
-    window.addEventListener("resize", checkWidth);
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          bottom: 0,
+          width: "100%",
+          height: "1px",
 
-    return () => window.removeEventListener("resize", checkWidth);
-  }, []);
+          background:
+            "linear-gradient(to right, transparent 5%, rgba(225, 195, 105, 0.5), transparent 95%)",
+        },
+      }}
+    >
+      <Typography
+        sx={{
+          fontSize: {
+            xs: "14px",
+            sm: "12px",
+            lg: "1.4vw",
+            xl: "1.3vw",
+          },
+          fontWeight: 700,
+          color: "#FFFFFF",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "start",
+          textAlign: "start",
+          lineHeight: "1.2",
+          gap: {
+            xs: "6px",
+            lg: "0.4vw",
+          },
+        }}
+      >
+        <span>{row.metal_name ? row.metal_name : row.metal}</span>
+        <Typography
+          component="span"
+          sx={{
+            fontSize: {
+              xs: "11px",
+              sm: "10px",
+              lg: "1.05vw",
+            },
+            fontWeight: 600,
+            color: "#F7D88B",
+          }}
+        >
+          {row.purity}
+        </Typography>
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: {
+            xs: "13px",
+            lg: "1.2vw",
+            xl: "1.25vw",
+          },
+          fontWeight: 600,
+          color: "rgba(245, 235, 210, 0.85)",
+          textAlign: "start",
+        }}
+      >
+        {row.unit}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: {
+            xs: "14px",
+            lg: "1.4vw",
+            xl: "1.35vw",
+          },
+          fontWeight: 700,
+          color: "#FFFFFF",
+          textAlign: "center",
+          fontVariantNumeric: "tabular-nums",
+        }}
+      >
+        {formatPrice(row.bid)}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: {
+            xs: "14px",
+            lg: "1.4vw",
+            xl: "1.35vw",
+          },
+          fontWeight: 700,
+          color: "#FFFFFF",
+          textAlign: "center",
+          fontVariantNumeric: "tabular-nums",
+        }}
+      >
+        {formatPrice(row.ask)}
+      </Typography>
+    </Box>
+  );
 
   // ❌ No data → don't render section
   if (!rows.length) return null;
@@ -109,15 +214,17 @@ const CommodityTable = ({ title, items }) => {
         sx={{
           display: "grid",
           gridTemplateColumns: "1.4fr 0.8fr 0.8fr 0.8fr",
-          py: "0.9vw",
-          px: "1.5vw",
+          columnGap: { xs: "4px", md: 0 },
+          py: { xs: "10px", md: "0.9vw" },
+          px: { xs: "12px", md: "1.5vw" },
           alignItems: "end",
-          borderRadius: "1vw",
-          margin: ".4vw",
+          borderRadius: { xs: "10px", md: "1vw" },
+          margin: { xs: 0, md: ".4vw" },
           background:
             "linear-gradient(180deg, rgba(5, 42, 31, 0.75) 0%, rgba(2, 24, 17, 0.85) 100%)",
           backdropFilter: "blur(0.35vw)",
           border: "0.1vw solid rgba(225, 195, 105, 0.32)",
+          borderWidth: { xs: "1px", md: "0.1vw" },
           boxShadow: `
             inset 0 0 0.08vw rgba(255,255,255,0.15),
             0 0 0.8vw rgba(212, 175, 55, 0.1)
@@ -127,7 +234,8 @@ const CommodityTable = ({ title, items }) => {
         <Typography
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(10px, 3.2vw, 12px)",
+              sm: "14px",
               lg: "1.2vw",
               xl: "1.3vw",
             },
@@ -143,7 +251,8 @@ const CommodityTable = ({ title, items }) => {
         <Typography
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(10px, 3.2vw, 12px)",
+              sm: "14px",
               lg: "1.2vw",
               xl: "1.3vw",
             },
@@ -158,7 +267,8 @@ const CommodityTable = ({ title, items }) => {
         <Typography
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(10px, 3.2vw, 12px)",
+              sm: "14px",
               lg: "1.2vw",
               xl: "1.3vw",
             },
@@ -173,7 +283,8 @@ const CommodityTable = ({ title, items }) => {
         <Typography
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(10px, 3.2vw, 12px)",
+              sm: "14px",
               lg: "1.2vw",
               xl: "1.3vw",
             },
@@ -188,8 +299,8 @@ const CommodityTable = ({ title, items }) => {
 
       <Box
         sx={{
-          mt: "1vw",
-          maxHeight: { xs: "auto", sm: "20vw" },
+          mt: { xs: "8px", md: "1vw" },
+          maxHeight: isCompact ? "none" : "20vw",
         }}
       >
         {rows.length === 0 ? (
@@ -203,6 +314,19 @@ const CommodityTable = ({ title, items }) => {
           >
             No data available
           </Typography>
+        ) : isCompact ? (
+          <Box
+            sx={{
+              borderRadius: "10px",
+              background:
+                "linear-gradient(180deg, rgba(4, 32, 24, 0.72) 0%, rgba(2, 20, 14, 0.82) 100%)",
+              border: "1px solid rgba(225, 195, 105, 0.25)",
+            }}
+          >
+            {rows.map((row, index) => (
+              <React.Fragment key={index}>{renderRow(row)}</React.Fragment>
+            ))}
+          </Box>
         ) : (
           <Swiper
             direction="vertical"
@@ -216,7 +340,7 @@ const CommodityTable = ({ title, items }) => {
             speed={3000} // 👈 higher = smoother slow scroll
             // allowTouchMove={false} // important for TV
             style={{
-              height: isMobile ? "35vw" : "20vw",
+              height: "20vw",
               borderRadius: "1vw",
               margin: ".4vw",
               background:
@@ -231,113 +355,7 @@ const CommodityTable = ({ title, items }) => {
           >
             {rows.map((row, index) => (
               <SwiperSlide key={index}>
-                <Box
-                  key={index}
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: "1.4fr 0.8fr 0.8fr 0.8fr",
-                    alignItems: "center",
-                    py: ".7vw",
-                    px: "1.5vw",
-                    height: "100%",
-
-                    "&::after": {
-                      content: '""',
-                      position: "absolute",
-                      bottom: 0,
-                      width: "100%",
-                      height: "1px",
-
-                      background:
-                        "linear-gradient(to right, transparent 5%, rgba(225, 195, 105, 0.5), transparent 95%)",
-                    },
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: {
-                        xs: "14px",
-                        sm: "12px",
-                        lg: "1.4vw",
-                        xl: "1.3vw",
-                      },
-                      fontWeight: 700,
-                      color: "#FFFFFF",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "start",
-                      textAlign: "start",
-                      lineHeight: "1.2",
-                      gap: {
-                        xs: "6px",
-                        lg: "0.4vw",
-                      },
-                    }}
-                  >
-                    <span>{row.metal_name ? row.metal_name : row.metal}</span>
-                    <Typography
-                      component="span"
-                      sx={{
-                        fontSize: {
-                          xs: "11px",
-                          sm: "10px",
-                          lg: "1.05vw",
-                        },
-                        fontWeight: 600,
-                        color: "#F7D88B",
-                      }}
-                    >
-                      {row.purity}
-                    </Typography>
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontSize: {
-                        xs: "13px",
-                        lg: "1.2vw",
-                        xl: "1.25vw",
-                      },
-                      fontWeight: 600,
-                      color: "rgba(245, 235, 210, 0.85)",
-                      textAlign: "start",
-                    }}
-                  >
-                    {row.unit}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontSize: {
-                        xs: "14px",
-                        lg: "1.4vw",
-                        xl: "1.35vw",
-                      },
-                      fontWeight: 700,
-                      color: "#FFFFFF",
-                      textAlign: "center",
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    {formatPrice(row.bid)}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontSize: {
-                        xs: "14px",
-                        lg: "1.4vw",
-                        xl: "1.35vw",
-                      },
-                      fontWeight: 700,
-                      color: "#FFFFFF",
-                      textAlign: "center",
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    {formatPrice(row.ask)}
-                  </Typography>
-                </Box>
+                {renderRow(row)}
               </SwiperSlide>
             ))}
           </Swiper>

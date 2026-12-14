@@ -1,39 +1,15 @@
-import { useState, useEffect } from "react";
-import { useConnectionState } from "use-connection-state";
 import { SpotRateProvider } from "./context/SpotRateContext";
 import "./App.css";
 import TvScreen from "./pages/tvscreenView";
-import ErrorPage from "./components/ErrorPage";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 function App() {
-  const [isTvScreen, setIsTvScreen] = useState(window.innerWidth >= 500);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsTvScreen(window.innerWidth >= 500);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   return (
-    // <SpotRateProvider>
-    //   {!isTvScreen ? <ErrorPage /> : <TvScreen />}
-    // </SpotRateProvider>
-
     <SpotRateProvider>
-      {!isTvScreen ? (
-        <ErrorPage />
-      ) : (
-        <Routes>
-          <Route path="/" element={<TvScreen />} />
-          <Route path="*" element={<ErrorPage />} />
-        </Routes>
-      )}
+      <Routes>
+        <Route path="/" element={<TvScreen />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </SpotRateProvider>
   );
 }

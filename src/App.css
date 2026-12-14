@@ -39,34 +39,6 @@ body {
   color: #888;
 }
 
-/* DeviceRestriction.css */
-
-/* Hide the content for mobile and tablet devices */
-.restriction-message {
-  display: none;
-  text-align: center;
-  margin: auto;
-  padding: 20px;
-  font-size: 18px;
-  color: #ff0000;
-  /* Red color for visibility */
-  background-color: #ffffff;
-  /* White background */
-  border: 2px solid #ff0000;
-  /* Red border */
-}
-
-/* Display the restriction message on mobile and tablet devices */
-@media (max-width: 1024px) {
-  .content {
-    display: none;
-  }
-
-  .restriction-message {
-    display: block;
-  }
-}
-
 .background_lines {
   height: 100%;
   width: 100%;

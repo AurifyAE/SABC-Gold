@@ -74,9 +74,9 @@ const SystemClock = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: "1vw",
+          gap: { xs: "8px", md: "1vw" },
           width: "100%",
-          padding: "0vw 2.5vw",
+          padding: { xs: 0, md: "0vw 2.5vw" },
           borderRadius: "20px",
         }}
       >
@@ -85,7 +85,7 @@ const SystemClock = () => {
           sx={{
             fontSize: {
               xs: "14px",
-              sm: "2.2vw",
+              md: "2.2vw",
             },
             fontWeight: 800,
             letterSpacing: "2px",
@@ -100,7 +100,7 @@ const SystemClock = () => {
           sx={{
             fontSize: {
               xs: "14px",
-              sm: "1.2vw",
+              md: "1.2vw",
             },
             fontWeight: 700,
             color: "#DFB74A",

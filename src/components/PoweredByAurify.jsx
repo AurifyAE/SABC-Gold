@@ -11,8 +11,8 @@ const PoweredByAurify = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: "0.6vw",
-        padding: "0.8vw 1.4vw",
+        gap: { xs: "6px", md: "0.6vw" },
+        padding: { xs: "8px", md: "0.8vw 1.4vw" },
         // margin: "0 auto",
       }}
     >
@@ -28,7 +28,7 @@ const PoweredByAurify = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: "0.5vw",
+          gap: { xs: "6px", md: "0.5vw" },
           whiteSpace: "nowrap",
           letterSpacing: "0.05em",
         }}
@@ -39,7 +39,7 @@ const PoweredByAurify = () => {
           src={AurifyLogo}
           alt="Aurify"
           sx={{
-            height: { xs: "5vw", md: "1.5vw" },
+            height: { xs: "22px", md: "1.5vw" },
             objectFit: "contain",
           }}
         />

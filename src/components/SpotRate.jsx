@@ -108,7 +108,7 @@ const SpotRate = () => {
         sx={{
           position: "relative",
           flex: 1,
-          mb: ".5vw",
+          mb: { xs: "6px", md: ".5vw" },
           overflow: "hidden",
           ...(hasPulse && {
             animation:
@@ -148,8 +148,9 @@ const SpotRate = () => {
             bgcolor: bgColor,
             color: color,
             border: border,
-            borderRadius: "0.8vw",
-            py: "0.2vw",
+            borderWidth: { xs: "1px", md: "0.08vw" },
+            borderRadius: { xs: "8px", md: "0.8vw" },
+            py: { xs: "4px", md: "0.2vw" },
             fontVariantNumeric: "tabular-nums",
             transition: "all 0.4s ease",
             boxShadow:
@@ -174,7 +175,7 @@ const SpotRate = () => {
         sx={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: "1.4vw",
+          borderRadius: { xs: "14px", md: "1.4vw" },
           backdropFilter: "blur(0.8vw)",
           background: isSilver
             ? `linear-gradient(135deg, rgba(14, 30, 28, 0.72) 0%, rgba(24, 46, 42, 0.8) 50%, rgba(10, 22, 20, 0.88) 100%)`
@@ -182,6 +183,7 @@ const SpotRate = () => {
           border: isSilver
             ? "0.1vw solid rgba(190, 225, 235, 0.35)"
             : "0.1vw solid rgba(225, 195, 105, 0.4)",
+          borderWidth: { xs: "1px", md: "0.1vw" },
           boxShadow: isSilver
             ? `
             inset 0 0 1.2vw rgba(190, 225, 235, 0.08),
@@ -192,20 +194,19 @@ const SpotRate = () => {
             0 0.4vw 1.6vw rgba(0,0,0,0.45)
           `,
           padding: {
-            xs: "2vw 3vw",
-            sm: "0.5vw 2vw",
+            xs: "14px 12px",
             md: "1.5vw 1vw",
           },
           display: "grid",
           alignItems: "center",
-          gap: "1vw",
+          gap: { xs: "8px", md: "1vw" },
           gridTemplateColumns: ".7fr 1fr 1fr",
 
           "&::before": {
             content: '""',
             position: "absolute",
             inset: 0,
-            padding: "0.08vw",
+            padding: { xs: "1px", md: "0.08vw" },
             borderRadius: "inherit",
             background: isSilver
               ? `linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(190, 225, 235, 0.25) 35%, rgba(12, 36, 32, 0.05) 65%, rgba(190, 225, 235, 0.5) 100%)`
@@ -230,8 +231,8 @@ const SpotRate = () => {
         >
           <Box
             sx={{
-              width: "4.5vw",
-              height: "4.5vw",
+              width: { xs: "48px", md: "4.5vw" },
+              height: { xs: "48px", md: "4.5vw" },
               objectFit: "contain",
             }}
             component="img"
@@ -259,7 +260,7 @@ const SpotRate = () => {
         <Box
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(11px, 3.4vw, 14px)",
               sm: "2.2vw",
               md: "1.6vw",
               lg: "1.4vw",
@@ -267,6 +268,7 @@ const SpotRate = () => {
             },
             color: "#fff",
             fontWeight: "700",
+            whiteSpace: "nowrap",
           }}
         >
           <PricePulse
@@ -285,7 +287,7 @@ const SpotRate = () => {
         <Box
           sx={{
             fontSize: {
-              xs: "14px",
+              xs: "clamp(11px, 3.4vw, 14px)",
               sm: "2.2vw",
               md: "1.6vw",
               lg: "1.4vw",
@@ -293,6 +295,7 @@ const SpotRate = () => {
             },
             color: "#fff",
             fontWeight: "700",
+            whiteSpace: "nowrap",
           }}
         >
           <PricePulse
@@ -314,13 +317,9 @@ const SpotRate = () => {
     <Box
       sx={{
         display: "grid",
-        gap: "1vw",
+        gap: { xs: "12px", md: "1vw" },
         width: "100%",
         alignItems: "end",
-        marginTop: {
-          xs: "20px", // mobile
-          sm: "0vw", // small tablets
-        },
         gridTemplateColumns: { xs: "1fr" },
       }}
     >

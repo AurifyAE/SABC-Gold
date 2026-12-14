@@ -249,7 +249,7 @@ function TvScreen() {
         zIndex="1"
         position="relative"
         margin="0"
-        padding="0 2vw "
+        padding={{ xs: "0 12px", md: "0 2vw" }}
         alignItems="center"
         width="100%"
       >
@@ -260,14 +260,14 @@ function TvScreen() {
           alignItems="center"
           flexDirection="column"
           justifyContent="spaceBetween"
-          padding="1vw"
-          gap="1vw"
+          padding={{ xs: "8px 0", md: "1vw" }}
+          gap={{ xs: "12px", md: "1vw" }}
         >
           <Box
             sx={{
               height: "auto",
-              width: { xs: "20vw", sm: "25vw" },
-              marginBottom: { xs: "20px", sm: "0vw" },
+              width: { xs: "55%", sm: "300px", md: "25vw" },
+              marginTop: { xs: "8px", md: 0 },
             }}
           >
             <img src={mainLogo} alt="" className="object-contain w-full" />
@@ -275,7 +275,14 @@ function TvScreen() {
           <SpotRate />
         </Grid>
         {/* SpotRate & Date Time */}
-        <Grid xs={12} md={6} padding="1vw" gap="1vw" display="grid">
+        <Grid
+          xs={12}
+          md={6}
+          padding={{ xs: "8px 0", md: "1vw" }}
+          gap={{ xs: "16px", md: "1vw" }}
+          display="grid"
+          gridTemplateColumns={{ xs: "minmax(0, 1fr)", md: "none" }}
+        >
           <SystemClock />
           <WorldClockHorizontal />
           <CommodityTable items={commodities} />
@@ -291,6 +298,7 @@ function TvScreen() {
             bottom: "0",
             width: "100%",
             left: "0",
+            "@media (max-height: 500px)": { position: "static", mt: "8px" },
           }}
         >
           <NewsTicker newsItems={news} />
